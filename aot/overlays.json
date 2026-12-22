@@ -1,0 +1,71 @@
+{
+  "schema": "psxrecomp AOT methods v1",
+  "game_id": "SCUS-94350",
+  "disc_hashes": {
+    "sha1": "d52c60282b7ae07639b8fd61b0ab8d35b28a3327"
+  },
+  "strict_bounds": true,
+  "cross_image_call_roots": true,
+  "expected_records": 5,
+  "generic_exclude_files": [
+    {
+      "files": [
+        "DIRINFO."
+      ],
+      "reason": "imagens declaradas em images"
+    }
+  ],
+  "images": [
+    {
+      "method": "fixed_address_extents",
+      "allow_missing": true,
+      "extents": [
+        {
+          "file": "DIRINFO.",
+          "file_offset": "0x146000",
+          "base": "0x801c4000",
+          "address": "0x801c4000",
+          "size": "0x14dd8",
+          "load_addr": "0x801c4000",
+          "sha256": "6d5750da1b6aa0583713fb5d4dc2addd5002105fa5ea1596e9484e5d3c2951ec"
+        },
+        {
+          "file": "DIRINFO.",
+          "file_offset": "0x15b000",
+          "base": "0x801e0000",
+          "address": "0x801e0000",
+          "size": "0x13000",
+          "load_addr": "0x801e0000",
+          "sha256": "1e1c8314e58153e80934b8b38972ba62ef5bd0719bc3fcb58945eea74ed7ac89"
+        },
+        {
+          "file": "DIRINFO.",
+          "file_offset": "0xeeb800",
+          "base": "0x801c4000",
+          "address": "0x801c4000",
+          "size": "0x7ea0",
+          "load_addr": "0x801c4000",
+          "sha256": "76bfab73d5e4192db733b6edc2264a4a39d3b66334194ffc51be0408e27d05d2"
+        },
+        {
+          "file": "DIRINFO.",
+          "file_offset": "0xe64000",
+          "base": "0x80100000",
+          "address": "0x80100000",
+          "size": "0x21800",
+          "load_addr": "0x80100000",
+          "sha256": "c245ba36fe2d6bee321193b60f2fee5020bfec094555a9bd7c8cb0b187f85e0b"
+        },
+        {
+          "file": "DIRINFO.",
+          "file_offset": "0xe86000",
+          "base": "0x80100000",
+          "address": "0x80100000",
+          "size": "0x21800",
+          "load_addr": "0x80100000",
+          "sha256": "77be07115ee304be73c75e7d59e51db9a6dc8dc5777a6ea24567400a5cf65b9a"
+        }
+      ]
+    }
+  ]
+}

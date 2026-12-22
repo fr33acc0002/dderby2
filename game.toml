@@ -1,0 +1,54 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Destruction Derby 2"
+id = "SCUS-94350"
+players = 2
+exe = "disc/SCUS_943.50"
+disc = "disc/Destruction Derby 2 (USA).cue"
+load_address = "0x80010000"
+entry_pc = "0x800696E8"
+text_size = "0x0006A000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Destruction Derby 2 (USA) (Track 01).bin"
+cue_name = "Destruction Derby 2 (USA).cue"
+boot_exe = "SCUS_943.50"
+known_sizes = [73330656]
+known_md5 = [
+  "c8e98530e2b1ddcf54e1ac2326ae8127",
+]
+known_sha1 = [
+  "d52c60282b7ae07639b8fd61b0ab8d35b28a3327",
+]
+known_crc32 = [
+  "23d75612",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "build/generated/game"
+strict = true
+
+[runtime]
+window_title = "Destruction Derby 2 Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 19
+required_disc_fp = "1438376f30d9b3914265bcf79991434d5101a30a196b064c6e72ff970e3a2b4e"

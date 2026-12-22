@@ -1,0 +1,11 @@
+{
+  "game_id": "SCUS-94350",
+  "images": [
+    {"file": "DIRINFO.", "offset": "0x146000", "size": "0x14dd8", "address": "0x801C4000"},
+    {"file": "DIRINFO.", "offset": "0x15b000", "size": "0x13000", "address": "0x801E0000"},
+    {"file": "DIRINFO.", "offset": "0xeeb800", "size": "0x7ea0", "address": "0x801C4000"},
+    {"file": "DIRINFO.", "offset": "0xe64000", "size": "0x21800", "address": "0x80100000"},
+    {"file": "DIRINFO.", "offset": "0xe86000", "size": "0x21800", "address": "0x80100000"}
+  ],
+  "exclude": []
+}

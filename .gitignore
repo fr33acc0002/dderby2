@@ -1,0 +1,31 @@
+build/
+disc/
+saves/
+tmp/
+
+# Dados do jogo, BIOS, saves e binarios derivados do disco
+*.bin
+*.BIN
+*.cue
+*.iso
+*.img
+*.chd
+*.mcd
+*.mcr
+*.psxrpl
+*.dll
+*.exe
+*.so
+*.o
+*.a
+*.ranges
+bios/
+
+# Saidas de execucao e capturas de tela do jogo
+*.log
+*.png
+psx_freeze_dump_*.json
+psx_last_run_report.json
+diagnostics/
+__pycache__/
+*.pyc
