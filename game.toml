@@ -33,6 +33,8 @@ known_crc32 = [
 seeds = "seeds/ghidra_funcs.txt"
 out_dir = "build/generated/game"
 strict = true
+# Laco da tela de pausa: hooks/widescreen.c
+mod_instruction_sites = ["0x80043968"]
 
 [runtime]
 window_title = "Destruction Derby 2 Recompiled"
@@ -42,6 +44,10 @@ overlay_cache = true
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"
+
+# O mod Widescreen escolhe a proporcao; isto so diz quando a cena e 3D.
+[widescreen]
+gte_game_mode = true
 
 [controller]
 default_mode = "digital"

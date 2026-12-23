@@ -31,3 +31,23 @@ Não afirmado: que o jogo abre, que a música toca ou que os módulos compilam. 
 - **`quit` respondeu `emu busy or frozen`** e o jogo fechou mesmo assim, como no título C.
 
 Não testado: corrida até a última volta, vídeo final (XTRO), teclado e volume com as mãos, controle físico, modo de 2 jogadores.
+
+## 2026-12-22: widescreen
+- **Mod `scus-94350.widescreen`** (`hooks/widescreen.c`), ligado por padrão em 16:9, com opção 21:9. O campo de visão aumenta e nada é esticado. Desligado, a imagem volta ao 4:3 original. Troca pelo `jogar.ps1 -Tela 16:9|21:9|4:3`, que fica gravada.
+- **Sem mudança de descarte:** o jogo já envia geometria além das duas bordas do 4:3.
+- **`gte_game_mode = true`** separa corrida (larga) de menus, vídeos e "Loading" (4:3 no centro). `aspect_ratio` no `game.toml` não serve: o núcleo só aceita formato largo vindo de um mod.
+- **HUD:** pacotes fixos em `0x8007A0A4`–`0x8007AEB3`, presos às bordas por tabela. O número da posição fica no centro.
+- **Pausa:** sem 3D novo, o quadro caía para 4:3 e cortava o HUD. O gancho em `0x80043968` (laço da pausa, em `mod_instruction_sites`) mantém o quadro largo só ali.
+- **O gancho muda a identidade do código gerado:** os 5 módulos deixaram de carregar (0 despachos nativos no menu) até rodar `scripts/compilar_overlays.py` de novo. Repetir sempre que `mod_instruction_sites` mudar.
+- **Medido com `PSX_VSYNC=0`, 20 s cada:** 16:9 a 59,93 e 21:9 a 60,03 vblanks/s, p99 de 17,1 ms, nenhuma falha de som. Vídeo de abertura a 60,00.
+- **Com vsync, nesta sessão, 31 a 32 vblanks/s também em 4:3:** o Windows entregava só 21,6 quadros/s à tela, com o PC sem uso. Refazer a medida com o PC em uso.
+- **Visto na tela:** corrida, pausa, continuar, "Retire?", "Loading", "Race Over", replay, arena e contra o relógio em 16:9; corrida em 21:9.
+
+Não testado em widescreen: campeonato, 2 jogadores, as outras pistas, pausa em 21:9 e uma corrida até o fim.
+
+## 2026-12-22: menu antes do jogo
+- **`jogar.ps1` abre o launcher** e o PLAY inicia o jogo. `-Direto` e `-Debug4370` pulam o menu.
+- **Settings > Display ganhou "Aspect ratio" (4:3, 16:9, 21:9) e "Frame counter".** O primeiro edita o mod de widescreen, com o mesmo estado da página Mods; o segundo grava `show_fps` no `settings.toml`. A tecla F continua alternando o contador durante o jogo.
+- **Patches 8 e 9:** `display-aspect-fps.patch` no psxrecomp e `recomp-ui-display-aspect-fps.patch` no recomp-ui. O psxrecomp já recebia o `widescreen_mod`, mas esta versão da interface não usava o valor.
+- **Conferido com cliques no menu e PLAY:** as três proporções e o contador ligado e desligado. Com vsync: 58 a 59 fps no vídeo de abertura.
+- **Testes:** `player_settings_provider_test` passa. O `player_settings_composition` não compila porque não simula `psx_mod_set_wide_transition_provider`, função do upstream que o patch não toca.

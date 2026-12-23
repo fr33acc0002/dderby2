@@ -1,0 +1,35 @@
+format_version = 11
+id = "scus-94350.widescreen"
+version = "1.0.0"
+name = "Widescreen"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCUS-94350"
+
+[[feature]]
+id = "widescreen"
+name = "Widescreen"
+description = "Shows more of the track at the sides and moves the race HUD to the screen edges. Menus and videos stay 4:3."
+group = "Display"
+default_enabled = true
+
+[[option]]
+feature = "widescreen"
+id = "aspect"
+label = "Aspect ratio"
+type = "choice"
+default = "16:9"
+
+[[option.choice]]
+value = "16:9"
+label = "16:9"
+
+[[option.choice]]
+value = "21:9"
+label = "21:9"
+
+[[plugin]]
+feature = "widescreen"
+id = "scus-94350.widescreen"
